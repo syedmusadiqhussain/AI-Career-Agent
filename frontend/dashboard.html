@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Career Agent Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1020;
+      --bg-alt: #111727;
+      --card: #151b2c;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --border: #232a3d;
+      --muted: #9ca3af;
+      --text: #f9fafb;
+      --danger: #f97373;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .title-block h1 {
+      font-size: 24px;
+      margin: 0 0 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .title-block p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.16), transparent 40%), var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .field-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+      max-height: 220px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.5);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: white;
+      transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.6);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.5);
+    }
+
+    button[disabled] {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .btn-badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 10px;
+    }
+
+    .jobs-list {
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      max-height: 260px;
+      overflow: auto;
+      font-size: 12px;
+    }
+
+    .job-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .job-item:last-child {
+      border-bottom: none;
+    }
+
+    .job-title {
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .job-meta {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .job-link {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .job-link a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .job-link a:hover {
+      text-decoration: underline;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-text strong {
+      color: #e5e7eb;
+    }
+
+    .status-msg {
+      text-align: right;
+    }
+
+    .status-msg span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .status-dot.error {
+      background: var(--danger);
+    }
+
+    .status-dot.ok {
+      background: var(--success);
+    }
+
+    .status-dot.idle {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    .console {
+      margin-top: 10px;
+      border-radius: 10px;
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.25), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 9px 10px;
+      font-size: 12px;
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    .console-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .console-line strong {
+      color: #e5e7eb;
+    }
+
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .summary-pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="title-block">
+        <h1>AI Career Agent</h1>
+        <p>Automated career outreach powered by Gemini, JSearch, and Gmail.</p>
+      </div>
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="backend-status-text">Backend: unknown</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Search and Targeting</div>
+            <div class="card-sub">Define your ICP and let the agent find matches.</div>
+          </div>
+          <div class="tag">
+            <span class="tag-dot"></span>
+            <span>Zero-cost APIs</span>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="role-input">Role or keywords</label>
+            <input id="role-input" type="text" placeholder="e.g. Senior AI Engineer, LLM, remote" />
+          </div>
+          <div class="field">
+            <label for="location-input">Location (optional)</label>
+            <input id="location-input" type="text" placeholder="e.g. US, Europe, remote" />
+          </div>
+          <div class="field">
+            <label for="max-jobs-input">Max jobs per cycle</label>
+            <input id="max-jobs-input" type="number" min="1" max="20" value="5" />
+            <div class="hint">Small batches keep you within free API limits.</div>
+          </div>
+          <div class="field">
+            <label for="contacts-per-job-input">Contacts per company</label>
+            <input id="contacts-per-job-input" type="number" min="1" max="5" value="2" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="profile-input">Your profile / pitch</label>
+          <textarea id="profile-input"
+            placeholder="Short summary of your experience, value proposition, target roles, and anything the agent should highlight."></textarea>
+        </div>
+
+        <div class="field" style="margin-top:8px;">
+          <label for="tone-select">Email tone</label>
+          <select id="tone-select">
+            <option value="personalized and concise" selected>Personalized and concise</option>
+            <option value="warm and conversational">Warm and conversational</option>
+            <option value="direct and to the point">Direct and to the point</option>
+            <option value="formal and professional">Formal and professional</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button id="fill-sample-btn" class="secondary" style="margin-right:auto;">
+            <span>Load Prof. Profile</span>
+          </button>
+          <button id="search-jobs-btn">
+            <span>Search jobs</span>
+            <span class="btn-badge">JSearch</span>
+          </button>
+          <button id="run-outreach-btn">
+            <span>Run outreach cycle</span>
+            <span class="btn-badge">Full agent</span>
+          </button>
+          <button id="refresh-dashboard-btn" class="secondary">
+            Refresh
+          </button>
+        </div>
+
+        <div class="status-bar">
+          <div class="status-text">
+            <span>Last action: <strong id="last-action-label">Idle</strong></span>
+          </div>
+          <div class="status-msg" id="status-msg">
+            <span>
+              <span class="status-dot idle" id="status-dot"></span>
+              <span id="status-text">Standing by</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="jobs-list" id="jobs-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Execution Console</div>
+            <div class="card-sub">Inspect jobs, contacts, and email sends for each run.</div>
+          </div>
+          <button id="clear-console-btn" class="secondary">
+            Clear view
+          </button>
+        </div>
+
+        <div class="summary" id="summary-strip"></div>
+
+        <div class="console" id="console-log"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const backendStatusText = document.getElementById("backend-status-text");
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
+    const lastActionLabel = document.getElementById("last-action-label");
+    const jobsList = document.getElementById("jobs-list");
+    const consoleLog = document.getElementById("console-log");
+    const summaryStrip = document.getElementById("summary-strip");
+
+    const roleInput = document.getElementById("role-input");
+    const locationInput = document.getElementById("location-input");
+    const maxJobsInput = document.getElementById("max-jobs-input");
+    const contactsPerJobInput = document.getElementById("contacts-per-job-input");
+    const profileInput = document.getElementById("profile-input");
+    const fillSampleBtn = document.getElementById("fill-sample-btn");
+
+    fillSampleBtn.addEventListener("click", () => {
+      roleInput.value = "Data Science Intern";
+      locationInput.value = "Pakistan";
+      maxJobsInput.value = 5;
+      contactsPerJobInput.value = 2;
+      profileInput.value = `I am a final-year CS student specializing in AI/ML (Python, TensorFlow, Gemini/OpenAI). 
+
+I have built production-grade AI agents and web apps using FastAPI & React. I am eager to bring my hands-on experience with LLMs and automated workflows to your engineering team as an intern.
+
+Portfolio: [Check my GitHub]
+Availability: Immediate start`;
+
+      appendConsole("Loaded high-impact professional profile for Pakistan.", false);
+      setStatus("Idle", "Sample profile loaded successfully.");
+    });
+    const toneSelect = document.getElementById("tone-select");
+
+    const searchJobsBtn = document.getElementById("search-jobs-btn");
+    const runOutreachBtn = document.getElementById("run-outreach-btn");
+    const refreshDashboardBtn = document.getElementById("refresh-dashboard-btn");
+    const clearConsoleBtn = document.getElementById("clear-console-btn");
+
+    function setBackendStatus(ok) {
+      backendStatusText.textContent = ok ? "Backend: online" : "Backend: unreachable";
+    }
+
+    function setStatus(state, message) {
+      lastActionLabel.textContent = state;
+      statusText.textContent = message;
+      statusDot.classList.remove("ok", "error", "idle");
+      if (state === "Idle") {
+        statusDot.classList.add("idle");
+      } else if (state === "Running") {
+        statusDot.classList.add("ok");
+      } else if (state === "Error") {
+        statusDot.classList.add("error");
+      } else {
+        statusDot.classList.add("idle");
+      }
+    }
+
+    function appendConsole(line, isStrong) {
+      const div = document.createElement("div");
+      div.className = "console-line";
+      if (isStrong) {
+        const strong = document.createElement("strong");
+        strong.textContent = line;
+        div.appendChild(strong);
+      } else {
+        div.textContent = line;
+      }
+      consoleLog.appendChild(div);
+      consoleLog.scrollTop = consoleLog.scrollHeight;
+    }
+
+    function renderJobs(jobs) {
+      jobsList.innerHTML = "";
+      if (!jobs || jobs.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "job-item";
+        empty.textContent = "No jobs yet. Run a search to see matches here.";
+        jobsList.appendChild(empty);
+        return;
+      }
+      jobs.forEach(job => {
+        const item = document.createElement("div");
+        item.className = "job-item";
+
+        const title = document.createElement("div");
+        title.className = "job-title";
+        title.textContent = job.title || "(no title)";
+        item.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "job-meta";
+        const company = job.company || "Unknown company";
+        const location = job.location || "Unknown location";
+        const status = job.status || "new";
+        meta.textContent = company + " \u2022 " + location + " \u2022 status: " + status;
+        item.appendChild(meta);
+
+        if (job.url) {
+          const urlRow = document.createElement("div");
+          urlRow.className = "job-link";
+          const link = document.createElement("a");
+          link.href = job.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "View listing";
+          urlRow.appendChild(link);
+          item.appendChild(urlRow);
+        }
+
+        jobsList.appendChild(item);
+      });
+    }
+
+    function renderDashboardSummary(data) {
+      summaryStrip.innerHTML = "";
+      if (!data || !Array.isArray(data.items)) {
+        return;
+      }
+      const jobsCount = data.items.length;
+      let contactsCount = 0;
+      let emailsCount = 0;
+      data.items.forEach(entry => {
+        contactsCount += Array.isArray(entry.contacts) ? entry.contacts.length : 0;
+        emailsCount += Array.isArray(entry.emails) ? entry.emails.length : 0;
+      });
+
+      const p1 = document.createElement("div");
+      p1.className = "summary-pill";
+      p1.textContent = "Jobs tracked: " + jobsCount;
+
+      const p2 = document.createElement("div");
+      p2.className = "summary-pill";
+      p2.textContent = "Contacts found: " + contactsCount;
+
+      const p3 = document.createElement("div");
+      p3.className = "summary-pill";
+      p3.textContent = "Emails generated: " + emailsCount;
+
+      summaryStrip.appendChild(p1);
+      summaryStrip.appendChild(p2);
+      summaryStrip.appendChild(p3);
+    }
+
+    async function callApi(path, options) {
+      const url = path.startsWith("http") ? path : path;
+      const finalOptions = options || {};
+      finalOptions.headers = Object.assign(
+        { "Content-Type": "application/json" },
+        finalOptions.headers || {}
+      );
+      const response = await fetch(url, finalOptions);
+      if (!response.ok) {
+        const text = await response.text();
+        const err = new Error("Request failed: " + response.status);
+        err.status = response.status;
+        err.body = text;
+        throw err;
+      }
+      const contentType = response.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        return response.json();
+      }
+      return response.text();
+    }
+
+    async function pingBackend() {
+      try {
+        const data = await callApi("/health");
+        setBackendStatus(true);
+        if (data && data.status === "ok") {
+          setStatus("Idle", "Backend ready");
+        }
+      } catch (e) {
+        setBackendStatus(false);
+        setStatus("Error", "Backend not responding. Start FastAPI on port 8000.");
+      }
+    }
+
+    async function loadDashboard() {
+      try {
+        const data = await callApi("/dashboard");
+        renderDashboardSummary(data);
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          const latestJob = data.items[0].job;
+          const jobs = data.items.map(x => x.job);
+          renderJobs(jobs);
+          appendConsole("Loaded " + data.items.length + " jobs from local database.", false);
+          if (latestJob && latestJob.company && latestJob.title) {
+            appendConsole(
+              "Most recent: " + latestJob.title + " at " + latestJob.company,
+              false
+            );
+          }
+        } else {
+          renderJobs([]);
+        }
+      } catch (e) {
+        appendConsole("Failed to load dashboard: " + (e.body || e.message || e), false);
+      }
+    }
+
+    searchJobsBtn.addEventListener("click", async () => {
+      const query = roleInput.value.trim();
+      const location = locationInput.value.trim() || null;
+      const maxJobs = parseInt(maxJobsInput.value || "5", 10);
+
+      if (!query) {
+        setStatus("Error", "Enter a role or keywords before searching.");
+        return;
+      }
+
+      searchJobsBtn.disabled = true;
+      runOutreachBtn.disabled = true;
+      setStatus("Running", "Searching live job data via JSearch.");
+      appendConsole("Searching jobs for: " + query + (location ? " in " + location : ""), true);
+
+      try {
+        const body = {
+          keywords: query + (location ? " in " + location : ""),
+          sender_name: "User", // Defaults for testing
+          sender_role: "Recruiter",
+          value_prop: "Help with outreach",
+          max_companies: maxJobs,
+          contacts_per_company: 1,
+          dry_run: true
+        };
+        const data = await callApi("/campaigns", {
+          method: "POST",
+          body: JSON.stringify(body),
+        });
+        const items = (data.companies || []).map(c => ({
+          title: c.company.name,
+          company: c.company.name,
+          location: c.company.city,
+          url: c.company.domain,
+          status: "found"
+        }));
+        renderJobs(items);
+        appendConsole("Found " + items.length + " companies for campaign.", false);
+        setStatus("Idle", "Job search finished.");
+      } catch (e) {
+        setStatus("Error", "Job search failed.");
+        appendConsole("Job search error: " + (e.body || e.message || e), false);
+      } finally {
+        searchJobsBtn.disabled = false;
+        runOutreachBtn.disabled = false;
+      }
+    });
+
+    runOutreachBtn.addEventListener("click", async () => {
+      const query = roleInput.value.trim();
+      const location = locationInput.value.trim() || null;
+      const maxJobs = parseInt(maxJobsInput.value || "5", 10);
+      const contactsPerJob = parseInt(contactsPerJobInput.value || "2", 10);
+      const profile = profileInput.value.trim();
+      const tone = toneSelect.value;
+
+      if (!query || !profile) {
+        setStatus("Error", "Provide both a role and your profile before running outreach.");
+        return;
+      }
+
+      searchJobsBtn.disabled = true;
+      runOutreachBtn.disabled = true;
+      setStatus("Running", "Running full outreach cycle with Gemini, Hunter, and Resend.");
+      appendConsole("Starting outreach cycle for: " + query, true);
+
+      try {
+        const body = {
+          keywords: query + (location ? " in " + location : ""),
+          sender_name: "User",
+          sender_role: "Recruiter",
+          value_prop: profile,
+          max_companies: maxJobs,
+          contacts_per_company: contactsPerJob,
+          dry_run: false
+        };
+        const data = await callApi("/campaigns", {
+          method: "POST",
+          body: JSON.stringify(body),
+        });
+
+        const jobsProcessed = (data.companies || []).length;
+        appendConsole("Companies processed: " + jobsProcessed, false);
+
+        if (Array.isArray(data.companies)) {
+          data.companies.forEach(entry => {
+            const company = entry.company || {};
+            const contacts = entry.contacts || [];
+            const outreach = entry.outreach || [];
+            appendConsole(
+              "Company: " +
+              (company.name || "(no name)") +
+              " at " +
+              (company.domain || "Unknown domain"),
+              true
+            );
+            appendConsole(
+              "Contacts found: " + contacts.length + ", outreach attempts: " + outreach.length,
+              false
+            );
+            outreach.forEach(o => {
+              const label =
+                "  \u2022 contact=" +
+                (o.contact ? o.contact.email : "unknown") +
+                " status=" +
+                o.status +
+                (o.provider && o.provider.id ? " id=" + o.provider.id : "");
+              appendConsole(label, false);
+            });
+          });
+        }
+
+        setStatus("Idle", "Outreach cycle completed. Refresh dashboard for updated stats.");
+        await loadDashboard();
+      } catch (e) {
+        setStatus("Error", "Outreach cycle failed.");
+        appendConsole("Outreach error: " + (e.body || e.message || e), false);
+      } finally {
+        searchJobsBtn.disabled = false;
+        runOutreachBtn.disabled = false;
+      }
+    });
+
+    refreshDashboardBtn.addEventListener("click", async () => {
+      setStatus("Running", "Refreshing dashboard from local SQLite database.");
+      await loadDashboard();
+      setStatus("Idle", "Dashboard refreshed.");
+    });
+
+    clearConsoleBtn.addEventListener("click", () => {
+      consoleLog.innerHTML = "";
+    });
+
+    window.addEventListener("load", async () => {
+      await pingBackend();
+      await loadDashboard();
+    });
+  </script>
+</body>
+
+</html>
