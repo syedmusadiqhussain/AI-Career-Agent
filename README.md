@@ -73,13 +73,7 @@
 6. **Access Dashboard**
    Open your browser and navigate to: `http://localhost:8000`
 
-## 📸 Screenshots
-
-![Execution Console](./assets/dashboard_ui.png)
-> Real-time tracking of jobs, contacts, and email generation status directly in the dashboard.
-
 ## 🤝 Contributing
-
 Contributions are welcome! Please feel free to submit a Pull Request.
 
 1. Fork the Project
