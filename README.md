@@ -1,6 +1,6 @@
 # 🚀 AI Career Agent
 
-![AI Career Agent Dashboard: Targeting AI Engineer roles in Pakistan](assets/dashboard_ui.png)
+![AI Career Agent Dashboard: Targeting AI Engineer roles in Pakistan](./assets/dashboard_ui.png)
 > **AI Career Agent Dashboard: Targeting AI Engineer roles in Pakistan.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -72,6 +72,11 @@
 
 6. **Access Dashboard**
    Open your browser and navigate to: `http://localhost:8000`
+
+## 📸 Screenshots
+
+![Execution Console](./assets/dashboard_ui.png)
+> Real-time tracking of jobs, contacts, and email generation status directly in the dashboard.
 
 ## 🤝 Contributing
 
