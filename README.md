@@ -1,8 +1,7 @@
 # 🚀 AI Career Agent
 
-![AI Career Agent Dashboard](https://github.com/syedmusadiqhussain/AI-Career-Agent/assets/placeholder-image.png)
-
-> **An autonomous AI agent that automates job discovery, recruiter outreach, and personalized internship applications using Gemini, JSearch, and Gmail.**
+![AI Career Agent Dashboard: Targeting AI Engineer roles in Pakistan](assets/dashboard_ui.png)
+> **AI Career Agent Dashboard: Targeting AI Engineer roles in Pakistan.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
@@ -11,24 +10,23 @@
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-- **🔍 Automated Discovery**: Scrapes job listings via JSearch and Remotive APIs, with smart fallbacks for specific regions (e.g., Pakistan tech sector).
-- **🧠 Intelligent Outreach**: Uses **Google Gemini 1.5/Pro** to generate highly personalized, context-aware cold emails tailored to each company's industry.
-- **🛡️ Self-Healing Architecture**: Automatically handles API rate limits (429), access restrictions (403), and model quotas by switching strategies in real-time.
-- **🎯 Smart Contact Finding**: Integrates with Apollo API and uses pattern-based discovery to find hiring manager emails (prioritizing `careers@`, `recruiting@`).
-- **📧 Direct Gmail Integration**: Sends emails directly from your personal Gmail account via secure SMTP (TLS), ensuring high deliverability.
-- **💼 Professional Branding**: Automatically appends a polished signature with LinkedIn, GitHub, and Resume links.
+- **🎯 Intelligent Targeting**: Role and Location-based job discovery with smart fallbacks for specific regions (e.g., Pakistan tech sector).
+- **� Full-Agent Automation**: One-click outreach cycles (Scrape → Find → Draft) that handle the entire workflow autonomously.
+- **�️ Execution Console**: Real-time tracking of jobs, contacts, and email generation status directly in the dashboard.
+- **✉️ Personalized Pitching**: AI-generated emails (Gemini 1.5/Pro) based on a user-defined professional profile for high-impact outreach.
 
 ## 🛠️ Tech Stack
 
-- **Backend**: Python, FastAPI, Uvicorn
-- **AI/LLM**: Google Gemini API (with auto-rotation)
+- **Backend**: **FastAPI**, Uvicorn
+- **Database**: **SQLite** (local storage for jobs/contacts)
+- **Frontend**: HTML/CSS (**Tailwind CSS** styling principles)
+- **AI/LLM**: **Google Gemini API** (1.5 Pro/Flash) & **OpenAI** integration ready
 - **Data Sources**: JSearch, Remotive, Apollo
 - **Email**: Gmail SMTP (smtplib)
-- **Frontend**: HTML/CSS/JS (Dashboard UI)
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
 
@@ -69,17 +67,11 @@
 
 5. **Run the Agent**
    ```bash
-   python -m uvicorn backend.server:app --reload --port 8000
+   python -m uvicorn backend.server:app --reload
    ```
 
 6. **Access Dashboard**
    Open your browser and navigate to: `http://localhost:8000`
-
-## 📸 Screenshots
-
-| Dashboard View | Execution Console |
-|:---:|:---:|
-| <img src="https://via.placeholder.com/600x400?text=Dashboard+UI" alt="Dashboard" width="100%"> | <img src="https://via.placeholder.com/600x400?text=Live+Logs" alt="Console" width="100%"> |
 
 ## 🤝 Contributing
 

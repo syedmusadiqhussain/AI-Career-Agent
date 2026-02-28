@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+sales_agent.db
+logs/
+.venv/
+.DS_Store
